@@ -1,0 +1,300 @@
+[
+	{
+		"id": "pmjay-desc",
+		"metadata": {
+			"scheme_name": "Ayushman Bharat - PM-JAY",
+			"section": "description"
+		},
+		"text": "Scheme Name: Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana. Section: Description. The scheme “Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana” implemented by the National Health Authority (NHA) under Ministry of Health and Family Welfare, Government of India, aims to provide cashless hospitalisation coverage of ₹5,00,000 per family per year to poor and vulnerable families for secondary and tertiary healthcare services. It was launched on 23rd September 2018. It comprises Health and Wellness Centres (HWCs) for primary care and PM-JAY for secondary/tertiary hospitalization."
+	},
+	{
+		"id": "pmjay-bene",
+		"metadata": {
+			"scheme_name": "Ayushman Bharat - PM-JAY",
+			"section": "benefits"
+		},
+		"text": "Scheme Name: Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana. Section: Benefits. Financial Health Insurance Cover: Cashless coverage up to ₹5,00,000/- per family per year. Covers consultation, medicines, diagnostics, surgery, ICU, implants, accommodation, and food. Covers 3 days pre-hospitalization and 15 days post-hospitalization expenses. Pre-Existing Disease Coverage: Covers all pre-existing diseases from day one. No restriction on age, gender, or family size. Benefits available across India in empanelled hospitals."
+	},
+	{
+		"id": "pmjay-elig",
+		"metadata": {
+			"scheme_name": "Ayushman Bharat - PM-JAY",
+			"section": "eligibility"
+		},
+		"text": "Scheme Name: Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana. Section: Eligibility. Rural: Covers families under SECC deprivation criteria (only one room with kucha walls/roof, no adult member 16-59, disabled member, SC/ST, landless manual laborers) and automatic inclusion (destitute, manual scavengers, primitive tribal groups, legally released bonded labor). Urban: Covers 11 occupational categories including ragpickers, beggars, domestic workers, street vendors, construction workers, sanitation workers, artisans, transport workers, shop assistants, electricians, and washer-men."
+	},
+	{
+		"id": "pmjay-docs",
+		"metadata": {
+			"scheme_name": "Ayushman Bharat - PM-JAY",
+			"section": "documents"
+		},
+		"text": "Scheme Name: Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana. Section: Documents Required. 1. Age & Identity Proof (Aadhaar Card / PAN Card). 2. Proof of Address. 3. Contact details (Mobile, e-mail). 4. Caste Certificate. 5. Income Certificate. 6. Document Proof of the Current Status of the Family (Joint or Nuclear). 7. Aadhaar Card."
+	},
+	{
+		"id": "pmjay-appl",
+		"metadata": {
+			"scheme_name": "Ayushman Bharat - PM-JAY",
+			"section": "application"
+		},
+		"text": "Scheme Name: Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana. Section: Application Process. Online via UMANG Portal: Step 1: Register on UMANG website. Step 2: Verify mobile number via OTP and create MPIN. Step 3: Go to 'All Services' and select the PM-JAY application. Step 4: Fill mandatory fields and upload required documents in specified formats. Step 5: Review information, accept terms, and click Submit to receive a confirmation message."
+	},
+
+	{
+		"id": "pmkisan-desc",
+		"metadata": { "scheme_name": "PM-KISAN", "section": "description" },
+		"text": "Scheme Name: Pradhan Mantri Kisan Samman Nidhi (PM-KISAN). Section: Description. The scheme aims to supplement the financial needs of all landholding farmers' families in procuring various inputs to ensure proper crop health and appropriate yields, commensurate with anticipated farm income as well as domestic needs. Under this Central Sector Scheme, 100% funding is provided by the Government of India."
+	},
+	{
+		"id": "pmkisan-bene",
+		"metadata": { "scheme_name": "PM-KISAN", "section": "benefits" },
+		"text": "Scheme Name: Pradhan Mantri Kisan Samman Nidhi (PM-KISAN). Section: Benefits. Financial Support: Under the PM-KISAN scheme, all landholding farmers' families are provided a financial benefit of ₹6,000 per annum per family. Installment Schedule: The amount is payable in three equal installments of ₹2,000 each, every four months, directly transferred to the bank accounts of eligible farmers under the Direct Benefit Transfer (DBT) mode."
+	},
+	{
+		"id": "pmkisan-elig",
+		"metadata": { "scheme_name": "PM-KISAN", "section": "eligibility" },
+		"text": "Scheme Name: Pradhan Mantri Kisan Samman Nidhi (PM-KISAN). Section: Eligibility. Eligible: All landholding farmers' families with cultivable land holding in their names. Exclusions: Institutional landholders, former/present constitutional post holders, Ministers, MPs, MLAs, serving/retired government employees (excluding Class IV/Group D), pensioners with monthly pension of ₹10,000 or more, income tax payers in the last assessment year, and registered professionals (Doctors, Engineers, Lawyers, CAs, Architects)."
+	},
+	{
+		"id": "pmkisan-docs",
+		"metadata": { "scheme_name": "PM-KISAN", "section": "documents" },
+		"text": "Scheme Name: Pradhan Mantri Kisan Samman Nidhi (PM-KISAN). Section: Documents Required. 1. Aadhaar Card (mandatory for identity verification). 2. Landholding papers proving ownership of cultivable land. 3. Savings bank account details (Account number and IFSC code for DBT). 4. Mobile number."
+	},
+	{
+		"id": "pmkisan-appl",
+		"metadata": { "scheme_name": "PM-KISAN", "section": "application" },
+		"text": "Scheme Name: Pradhan Mantri Kisan Samman Nidhi (PM-KISAN). Section: Application Process. Online Application: Visit the official PM-KISAN portal (pmkisan.gov.in). Under the 'Farmers Corner' section, click on 'New Farmer Registration'. Enter Aadhaar number, mobile number, select state, and verify via OTP. Fill in the application form with personal, banking, and land holding details. Upload required land documents and submit for verification by State/UT authorities."
+	},
+
+	{
+		"id": "pmayg-desc",
+		"metadata": { "scheme_name": "PMAY-G", "section": "description" },
+		"text": "Scheme Name: Pradhan Mantri Awas Yojana - Gramin (PMAY-G). Section: Description. PMAY-G is a flagship housing scheme launched by the Ministry of Rural Development. The objective is to provide a pucca house with basic amenities to all houseless households and those living in kutcha and dilapidated houses in rural areas. The scheme emphasizes convergence to ensure the house is equipped with piped drinking water, electricity, clean cooking fuel, and a toilet."
+	},
+	{
+		"id": "pmayg-bene",
+		"metadata": { "scheme_name": "PMAY-G", "section": "benefits" },
+		"text": "Scheme Name: Pradhan Mantri Awas Yojana - Gramin (PMAY-G). Section: Benefits. Unit Assistance: Financial assistance of ₹1,20,000 per unit for plain areas and ₹1,30,000 per unit for hilly/difficult areas. Additional Support: Institutional loan up to ₹70,000 available. Minimum house size is 25 sq. m with a hygienic cooking area. Convergence benefits include ₹12,000 for toilet construction (SBM-G), unskilled wage employment (MGNREGA), and an LPG connection (PM Ujjwala Yojana)."
+	},
+	{
+		"id": "pmayg-elig",
+		"metadata": { "scheme_name": "PMAY-G", "section": "eligibility" },
+		"text": "Scheme Name: Pradhan Mantri Awas Yojana - Gramin (PMAY-G). Section: Eligibility. Target Group: Houseless households living in zero, one, or two-room houses with kutcha walls and roofs. Automatic Inclusion: Households without shelter, destitute/living on alms, manual scavengers, Primitive Tribal Groups (PVTGs), legally released bonded laborers. Beneficiaries are identified and prioritized using housing deprivation parameters from SECC 2011 data."
+	},
+	{
+		"id": "pmayg-docs",
+		"metadata": { "scheme_name": "PMAY-G", "section": "documents" },
+		"text": "Scheme Name: Pradhan Mantri Awas Yojana - Gramin (PMAY-G). Section: Documents Required. 1. Aadhaar Card / Voter ID. 2. Bank account details. 3. MGNREGA Job Card. 4. Swachh Bharat Mission (SBM) registration number. 5. Proof of landlessness or houselessness (if applicable)."
+	},
+	{
+		"id": "pmayg-appl",
+		"metadata": { "scheme_name": "PMAY-G", "section": "application" },
+		"text": "Scheme Name: Pradhan Mantri Awas Yojana - Gramin (PMAY-G). Section: Application Process. Gram Sabha Selection Process: PMAY-G does not use direct public enrollment. Beneficiaries are identified based on SECC 2011 data. A preliminary list is presented to the Gram Sabha for ground verification. The Gram Sabha finalizes the Permanent Wait List (PWL). Selected beneficiaries are sanctioned houses and receive funds directly into verified bank accounts in installments."
+	},
+
+	{
+		"id": "pmuy-desc",
+		"metadata": { "scheme_name": "PMUY 2.0", "section": "description" },
+		"text": "Scheme Name: Pradhan Mantri Ujjwala Yojana 2.0 (PMUY). Section: Description. Introduced by the Ministry of Petroleum and Natural Gas, PMUY aims to make clean cooking fuel (LPG) available to rural and deprived households relying on traditional, harmful cooking fuels like firewood and cow-dung cakes. Ujjwala 2.0 expands the scheme with a special facility for migrant families."
+	},
+	{
+		"id": "pmuy-bene",
+		"metadata": { "scheme_name": "PMUY 2.0", "section": "benefits" },
+		"text": "Scheme Name: Pradhan Mantri Ujjwala Yojana 2.0 (PMUY). Section: Benefits. Financial Assistance: Cash assistance of ₹1,600 provided by the Government for a 14.2kg cylinder connection, or ₹1,150 for a 5kg cylinder. This covers Security Deposit, Pressure Regulator, LPG Hose, Consumer Card, and Inspection/Installation charges. Free Refill and Stove: Beneficiaries receive their first LPG refill and a hotplate (stove) completely free of cost from Oil Marketing Companies."
+	},
+	{
+		"id": "pmuy-elig",
+		"metadata": { "scheme_name": "PMUY 2.0", "section": "eligibility" },
+		"text": "Scheme Name: Pradhan Mantri Ujjwala Yojana 2.0 (PMUY). Section: Eligibility. Primary Criteria: Applicant must be an adult woman (18+ years). There must be no other LPG connection in the household. Targeted Categories: SC/ST Households, PMAY-G beneficiaries, Most Backward Classes, AAY beneficiaries, Tea and Ex-Tea Garden tribes, Forest Dwellers, Islanders, and poor households as per the 14-point declaration."
+	},
+	{
+		"id": "pmuy-docs",
+		"metadata": { "scheme_name": "PMUY 2.0", "section": "documents" },
+		"text": "Scheme Name: Pradhan Mantri Ujjwala Yojana 2.0 (PMUY). Section: Documents Required. 1. KYC form. 2. Ration Card or document certifying family composition (Migrants can use Self-Declaration Annexure I). 3. Aadhaar of the beneficiary and adult family members. 4. Proof of Address (Aadhaar works if applying at the same address). 5. Bank Account Number and IFSC. 6. Passport size photograph."
+	},
+	{
+		"id": "pmuy-appl",
+		"metadata": { "scheme_name": "PMUY 2.0", "section": "application" },
+		"text": "Scheme Name: Pradhan Mantri Ujjwala Yojana 2.0 (PMUY). Section: Application Process. Online Application: Visit the official PMUY portal (pmuy.gov.in) and click 'Apply for New Ujjwala 2.0 Connection'. Select preferred Oil Marketing Company (Indane, Bharatgas, HP Gas). Fill online registration form with personal, address, and bank details. Upload KYC, Ration Card, and Aadhaar. Submit application for distributor verification."
+	},
+
+	{
+		"id": "apy-desc",
+		"metadata": {
+			"scheme_name": "Atal Pension Yojana",
+			"section": "description"
+		},
+		"text": "Scheme Name: Atal Pension Yojana (APY). Section: Description. Atal Pension Yojana is an old age income security scheme addressing longevity risks among unorganized sector workers. Administered by the Pension Fund Regulatory and Development Authority (PFRDA), it encourages workers to voluntarily save for retirement through small, regular contributions."
+	},
+	{
+		"id": "apy-bene",
+		"metadata": {
+			"scheme_name": "Atal Pension Yojana",
+			"section": "benefits"
+		},
+		"text": "Scheme Name: Atal Pension Yojana (APY). Section: Benefits. Guaranteed Pension: Subscribers receive a guaranteed minimum monthly pension of ₹1,000, ₹2,000, ₹3,000, ₹4,000, or ₹5,000 after 60 years of age, based on contribution. Spousal/Nominee Benefits: After the subscriber's demise, the spouse receives the same pension until death. Upon death of both, the accumulated corpus goes to the nominee. Tax benefits available under section 80CCD(1)."
+	},
+	{
+		"id": "apy-elig",
+		"metadata": {
+			"scheme_name": "Atal Pension Yojana",
+			"section": "eligibility"
+		},
+		"text": "Scheme Name: Atal Pension Yojana (APY). Section: Eligibility. Age Requirement: Minimum age of joining is 18 years, maximum is 40 years. Banking Criteria: Must have an active savings bank account or post office savings account. Exclusions: Effective from 1st October 2022, any citizen who is or has been an income tax payer is not eligible to join APY."
+	},
+	{
+		"id": "apy-docs",
+		"metadata": {
+			"scheme_name": "Atal Pension Yojana",
+			"section": "documents"
+		},
+		"text": "Scheme Name: Atal Pension Yojana (APY). Section: Documents Required. 1. Aadhaar Card (for eKYC verification). 2. Active Savings Bank Account or Post Office Savings Account details. 3. Nominee details."
+	},
+	{
+		"id": "apy-appl",
+		"metadata": {
+			"scheme_name": "Atal Pension Yojana",
+			"section": "application"
+		},
+		"text": "Scheme Name: Atal Pension Yojana (APY). Section: Application Process. Online via Net Banking/eNPS: Log into internet banking and search for APY, or visit eNPS NSDL portal. Complete APY Registration by filling personal and nominee details. Select pension amount (₹1k to ₹5k) and contribution frequency (monthly, quarterly, half-yearly). Provide consent for auto-debit of premium from savings account. Submit and verify via Aadhaar OTP."
+	},
+
+	{
+		"id": "standup-desc",
+		"metadata": {
+			"scheme_name": "Stand-Up India",
+			"section": "description"
+		},
+		"text": "Scheme Name: Stand-Up India Scheme. Section: Description. Launched by the Ministry of Finance, the Stand-Up India scheme facilitates bank loans to Scheduled Caste (SC), Scheduled Tribe (ST), and women entrepreneurs. The objective is to promote entrepreneurship by providing financial support to set up greenfield project enterprises in manufacturing, services, trading sectors, or allied agriculture."
+	},
+	{
+		"id": "standup-bene",
+		"metadata": { "scheme_name": "Stand-Up India", "section": "benefits" },
+		"text": "Scheme Name: Stand-Up India Scheme. Section: Benefits. Loan Offerings: Facilitates composite loans (term loan + working capital) between ₹10 lakh and ₹100 lakh, up to 85% of project cost. Interest Rate: Lowest applicable rate of the bank, repayable over 7 years with a max 18-month moratorium. Provides hand-holding support for training, skill development, and loan application filling."
+	},
+	{
+		"id": "standup-elig",
+		"metadata": {
+			"scheme_name": "Stand-Up India",
+			"section": "eligibility"
+		},
+		"text": "Scheme Name: Stand-Up India Scheme. Section: Eligibility. Target Demographic: SC/ST and/or women entrepreneurs above 18 years. Enterprise Type: Greenfield (first-time venture) projects only. For non-individual enterprises, at least 51% shareholding/controlling stake must be held by an SC/ST or woman entrepreneur. The applicant must not be a defaulter to any bank."
+	},
+	{
+		"id": "standup-docs",
+		"metadata": { "scheme_name": "Stand-Up India", "section": "documents" },
+		"text": "Scheme Name: Stand-Up India Scheme. Section: Documents Required. 1. Proof of Identity (Aadhaar, Voter ID, PAN). 2. Proof of Residence. 3. Proof of Business Address. 4. Rent Agreement (if rented). 5. Partnership Deed / MOA (if applicable). 6. Proof of not being a bank defaulter."
+	},
+	{
+		"id": "standup-appl",
+		"metadata": {
+			"scheme_name": "Stand-Up India",
+			"section": "application"
+		},
+		"text": "Scheme Name: Stand-Up India Scheme. Section: Application Process. Online via Stand-Up Mitra Portal: Visit standupmitra.in and Register/Login. Enter business location, select applicant category (SC/ST/Woman), and industry. Answer a brief questionnaire for hand-holding assessment. Fill the loan application with project costs and personal details. Submit to a preferred scheduled commercial bank branch for sanction."
+	},
+
+	{
+		"id": "pmjjby-desc",
+		"metadata": { "scheme_name": "PMJJBY", "section": "description" },
+		"text": "Scheme Name: Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY). Section: Description. PMJJBY is a government-backed life insurance scheme offering coverage for death due to any reason. Administered through life insurance companies in collaboration with banks and post offices, it is a one-year cover, renewable annually, aimed at providing affordable financial security."
+	},
+	{
+		"id": "pmjjby-bene",
+		"metadata": { "scheme_name": "PMJJBY", "section": "benefits" },
+		"text": "Scheme Name: Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY). Section: Benefits. Life Cover: Offers a one-year term life cover of ₹2,00,000 payable to the nominee for death due to any reason (natural, accidental, suicides, natural calamities). Affordable Premium: The premium is ₹436/- per annum, auto-debited directly from the linked bank or post office account annually."
+	},
+	{
+		"id": "pmjjby-elig",
+		"metadata": { "scheme_name": "PMJJBY", "section": "eligibility" },
+		"text": "Scheme Name: Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY). Section: Eligibility. Age Requirement: All individuals between 18 and 50 years are eligible. Banking Criteria: Must hold an individual savings account in a participating bank or post office. Aadhaar-based KYC must be completed for the concerned account."
+	},
+	{
+		"id": "pmjjby-docs",
+		"metadata": { "scheme_name": "PMJJBY", "section": "documents" },
+		"text": "Scheme Name: Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY). Section: Documents Required. 1. Aadhaar Card. 2. Savings Bank Account or Post Office Account details. 3. Nominee details."
+	},
+	{
+		"id": "pmjjby-appl",
+		"metadata": { "scheme_name": "PMJJBY", "section": "application" },
+		"text": "Scheme Name: Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY). Section: Application Process. Enrollment: Obtain PMJJBY form from your bank or Jan Suraksha website. Fill with personal and nominee details, linking it to Aadhaar. Sign consent for auto-debit of ₹436 annual premium. Online enrollment is also available via net banking/mobile banking apps under 'Social Security Schemes'."
+	},
+
+	{
+		"id": "pmmy-desc",
+		"metadata": { "scheme_name": "PMMY", "section": "description" },
+		"text": "Scheme Name: Pradhan Mantri Mudra Yojana (PMMY). Section: Description. PMMY facilitates micro-credit up to ₹20 lakhs to income-generating micro-enterprises in the non-farm sector. Financial assistance is provided by banks, MFIs, and NBFCs to small business units, shopkeepers, vendors, transport operators, and artisans."
+	},
+	{
+		"id": "pmmy-bene",
+		"metadata": { "scheme_name": "PMMY", "section": "benefits" },
+		"text": "Scheme Name: Pradhan Mantri Mudra Yojana (PMMY). Section: Benefits. Collateral-Free Loans in categories: Shishu (up to ₹50,000), Kishore (₹50,001 to ₹5,00,000), Tarun (₹5,00,001 to ₹10,00,000), and Tarun Plus (up to ₹20,00,000). Funds can be used for working capital via MUDRA Cards or equipment finance for micro-units."
+	},
+	{
+		"id": "pmmy-elig",
+		"metadata": { "scheme_name": "PMMY", "section": "eligibility" },
+		"text": "Scheme Name: Pradhan Mantri Mudra Yojana (PMMY). Section: Eligibility. Target Audience: Indian Citizens seeking business loans for vendors, traders, shopkeepers, and services. Must be income-generating micro-enterprises in the non-farm sector (or allied agriculture). Applicant must not be a defaulter to any bank, and credit requirement must be within specified limits."
+	},
+	{
+		"id": "pmmy-docs",
+		"metadata": { "scheme_name": "PMMY", "section": "documents" },
+		"text": "Scheme Name: Pradhan Mantri Mudra Yojana (PMMY). Section: Documents Required. 1. Proof of Identity (Aadhaar, Voter ID, PAN). 2. Proof of Residence (utility bill). 3. Proof of Identity/Address of the Business Enterprise (Licenses, registration). 4. Two recent passport-size photographs of the applicant."
+	},
+	{
+		"id": "pmmy-appl",
+		"metadata": { "scheme_name": "PMMY", "section": "application" },
+		"text": "Scheme Name: Pradhan Mantri Mudra Yojana (PMMY). Section: Application Process. Online via Udyamimitra/Jan Samarth: Visit portal, click 'Apply Now' for Mudra loan. Select profile type. Generate OTP using name, email, and mobile. Fill personal, professional, and business details, specifying loan category (Shishu, Kishore, Tarun). Upload documents and submit for processing by the lending institution."
+	},
+
+	{
+		"id": "pmis-desc",
+		"metadata": { "scheme_name": "PMIS", "section": "description" },
+		"text": "Scheme Name: Prime Minister's Internship Scheme (PMIS). Section: Description. Launched by the Ministry of Corporate Affairs, PMIS provides internship opportunities to one crore youth in India's top 500 companies over five years. It bridges academic learning and industry needs by offering 12 months of exposure to real-life business environments."
+	},
+	{
+		"id": "pmis-bene",
+		"metadata": { "scheme_name": "PMIS", "section": "benefits" },
+		"text": "Scheme Name: Prime Minister's Internship Scheme (PMIS). Section: Benefits. Financial Assistance: Monthly assistance of ₹5,000 (₹4,500 from Govt via DBT, ₹500 from Industry partner). A one-time incidentals grant of ₹6,000 upon joining. Insurance: Free coverage under PMJJBY and PMSBY. Experience: 12 months of real-world work experience, not just classroom training."
+	},
+	{
+		"id": "pmis-elig",
+		"metadata": { "scheme_name": "PMIS", "section": "eligibility" },
+		"text": "Scheme Name: Prime Minister's Internship Scheme (PMIS). Section: Eligibility. Education: High School, Higher Secondary, ITI, Polytechnic, or Graduates (BA, B.Sc, B.Com, BCA, BBA, B.Pharma). Income Limit: Family income below ₹8,00,000/year. Exclusions: Graduates from elite institutes (IIT, IIM, NLU), higher degree holders (CA, MBBS, MBA, Masters), and individuals already in regular employment or government training."
+	},
+	{
+		"id": "pmis-docs",
+		"metadata": { "scheme_name": "PMIS", "section": "documents" },
+		"text": "Scheme Name: Prime Minister's Internship Scheme (PMIS). Section: Documents Required. 1. Aadhaar Card. 2. Educational Certificates (10th/12th/ITI/Diploma/Degree). 3. Proof of Age. 4. Bank account details for Direct Benefit Transfer."
+	},
+	{
+		"id": "pmis-appl",
+		"metadata": { "scheme_name": "PMIS", "section": "application" },
+		"text": "Scheme Name: Prime Minister's Internship Scheme (PMIS). Section: Application Process. Online Registration: Visit pminternship.mca.gov.in. Register to create a candidate profile. Browse available opportunities via 'View & Apply Internship'. Select an internship, click 'Apply', fill mandatory fields, upload documents, and submit. Track application status on the candidate dashboard."
+	},
+
+	{
+		"id": "pmsby-desc",
+		"metadata": { "scheme_name": "PMSBY", "section": "description" },
+		"text": "Scheme Name: Pradhan Mantri Suraksha Bima Yojana (PMSBY). Section: Description. PMSBY is a highly affordable accident insurance scheme providing coverage for accidental death and disability. It serves as a social security net for the uninsured Indian population, ensuring financial assistance for families in the event of unforeseen accidents."
+	},
+	{
+		"id": "pmsby-bene",
+		"metadata": { "scheme_name": "PMSBY", "section": "benefits" },
+		"text": "Scheme Name: Pradhan Mantri Suraksha Bima Yojana (PMSBY). Section: Benefits. Insurance Coverage: Accidental Death pays ₹2,00,000. Total Permanent Disability (loss of both eyes/limbs) pays ₹2,00,000. Partial Permanent Disability (loss of one eye/limb) pays ₹1,00,000. Premium: A nominal premium of ₹20/- per annum is auto-debited from the subscriber's bank account."
+	},
+	{
+		"id": "pmsby-elig",
+		"metadata": { "scheme_name": "PMSBY", "section": "eligibility" },
+		"text": "Scheme Name: Pradhan Mantri Suraksha Bima Yojana (PMSBY). Section: Eligibility. Age Requirement: Individuals between 18 and 70 years. Banking Criteria: Must have an active savings bank or post office account. Must provide consent for auto-debit of the annual premium. Aadhaar must be linked to the participating bank account."
+	},
+	{
+		"id": "pmsby-docs",
+		"metadata": { "scheme_name": "PMSBY", "section": "documents" },
+		"text": "Scheme Name: Pradhan Mantri Suraksha Bima Yojana (PMSBY). Section: Documents Required. 1. Aadhaar Card (primary KYC document). 2. Savings Bank Account passbook details. 3. Nominee details (Name, relationship, and Aadhaar, if available)."
+	},
+	{
+		"id": "pmsby-appl",
+		"metadata": { "scheme_name": "PMSBY", "section": "application" },
+		"text": "Scheme Name: Pradhan Mantri Suraksha Bima Yojana (PMSBY). Section: Application Process. Enrollment: Obtain the PMSBY registration form from your home bank branch or financial services portal. Fill personal and nominee details. Sign the auto-debit mandate for ₹20 annually (coverage June 1 to May 31). Submit to the bank or enroll instantly via internet banking under 'Insurance Schemes'."
+	}
+]
