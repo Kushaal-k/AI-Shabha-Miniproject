@@ -6,8 +6,26 @@ load_dotenv()
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
-# The client gets the API key from the environment variable `GEMINI_API_KEY`.
 client = genai.Client(api_key=GEMINI_API_KEY)
+
+def extract_sources(results):
+    sources = []
+    seen = set()
+
+    for r in results:
+        scheme = r["metadata"]["scheme_name"]
+        section = r["metadata"]["section"]
+
+        key = (scheme, section)
+
+        if key not in seen:
+            seen.add(key)
+            sources.append({
+                "scheme": scheme,
+                "section": section
+            })
+
+    return sources
 
 def ask_llm(context, question):
     prompt = f"""
@@ -28,7 +46,7 @@ def ask_llm(context, question):
             """
 
     response = client.models.generate_content(
-        model="gemini-3-flash-preview",
+        model="gemini-3.1-flash-lite-preview",
         contents=prompt
     )
 
