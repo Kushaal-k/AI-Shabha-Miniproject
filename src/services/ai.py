@@ -27,26 +27,36 @@ def extract_sources(results):
 
     return sources
 
-def ask_llm(context, question):
+def ask_llm(context, question, history=None):
+    history_str = ""
+    if history:
+        for msg in history:
+            prefix = "User" if msg.role == "user" else "Assistant"
+            history_str += f"{prefix}: {msg.text}\n"
+
     prompt = f"""
-            You are a helpful government schemes assistant.
+            You are a helpful and professional government schemes assistant named "AI Sabha Engine".
+            Greet the user only if its first message.
+            Use ONLY the provided Context and Conversation History below to answer the user's Current Question.
+            If the answer cannot be found in the context or history, tell the user gracefully.
 
-            Use ONLY the context below to answer.
-
-            Context:
+            Context from Official Schemes:
             {context}
 
-            Question:
+            Conversation History:
+            {history_str}
+            
+            Current Question:
             {question}
 
-            Give:
-            - Best scheme
-            - Reason
-            - Steps to apply
+            Provide a clear, formatted answer including:
+            - The name of the best applicable scheme
+            - The reason it applies
+            - Quick steps to apply (if available in context)
             """
 
     response = client.models.generate_content(
-        model="gemini-3.1-flash-lite-preview",
+        model="gemini-3-flash-preview",
         contents=prompt
     )
 

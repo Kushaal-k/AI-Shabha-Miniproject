@@ -1,1 +1,28 @@
+# --- Python Environment ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+
+# --- FastAPI / App Specific ---
 .env
+.flaskenv
+*.log
+auth_token.txt
+
+# --- Testing & Coverage ---
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Database (if local) ---
+*.db
+*.sqlite
+
+# --- Editor / IDE ---
+.vscode/
+.idea/
+.DS_Store
