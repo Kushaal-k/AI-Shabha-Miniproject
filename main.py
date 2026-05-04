@@ -3,7 +3,7 @@ import os
 from src.rag.embedder import load_model, create_embeddings
 from src.rag.vector_store import create_index, save_index, load_index
 from src.rag.retriever import search
-from src.services.ai import ask_llm, build_context, extract_sources
+from src.services.ai import ask_llm, build_context, extract_sources, evaluate_eligibility
 from fastapi.middleware.cors import CORSMiddleware
 
 from fastapi import FastAPI
@@ -29,8 +29,20 @@ class QueryRequest(BaseModel):
     query: str
     history: Optional[List[HistoryMessage]] = None
 
+class UserProfile(BaseModel):
+    age: int
+    gender: str
+    income: float
+    category: str
+    occupation: str
+    additional_info: Optional[str] = None
+
 with open("src/data/chunks.json", "r", encoding="utf-8") as f:
     data = json.load(f)
+
+with open("src/data/raw_data.json", "r", encoding="utf-8") as f:
+    raw_schemes_data = json.load(f)
+
 
 model = load_model()
 
@@ -71,6 +83,13 @@ def query_handler(req: QueryRequest):
         "confidence": "high"
     }
 
+@app.post("/check-eligibility")
+def eligibility_handler(profile: UserProfile):
+    try:
+        results = evaluate_eligibility(profile.model_dump(), raw_schemes_data)
+        return {"results": results}
+    except Exception as e:
+        return {"error": str(e)}
 
 if __name__ == "__main__":
     import uvicorn

@@ -1,5 +1,6 @@
 import { useState, type KeyboardEvent, useEffect, useRef } from "react";
 import ReactMarkdown from "react-markdown";
+import EligibilityChecker from "./components/EligibilityChecker";
 
 interface Source {
   scheme: string;
@@ -27,6 +28,7 @@ interface QueryResponse {
 }
 
 function App() {
+  const [activeMode, setActiveMode] = useState<"chat" | "eligibility">("chat");
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "bot",
@@ -121,17 +123,62 @@ function App() {
             <p className="text-xs text-slate-400 font-medium tracking-wide">Policy Explainer Engine</p>
           </div>
         </div>
+        
+        {/* Toggle Switch */}
+        <div className="hidden sm:flex items-center bg-slate-800 rounded-lg p-1 border border-slate-700">
+          <button
+            onClick={() => setActiveMode("chat")}
+            className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${
+              activeMode === "chat" ? "bg-indigo-600 text-white shadow" : "text-slate-400 hover:text-white"
+            }`}
+          >
+            Chat Assistant
+          </button>
+          <button
+            onClick={() => setActiveMode("eligibility")}
+            className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${
+              activeMode === "eligibility" ? "bg-indigo-600 text-white shadow" : "text-slate-400 hover:text-white"
+            }`}
+          >
+            Check Eligibility
+          </button>
+        </div>
+
         <div className="flex items-center gap-2">
           <span className="relative flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
           </span>
-          <span className="text-xs font-medium text-slate-400">System Online</span>
+          <span className="hidden md:inline text-xs font-medium text-slate-400">System Online</span>
         </div>
       </header>
 
-      {/* Chat Area */}
-      <main className="flex-1 overflow-y-auto px-4 py-8 space-y-6 scroll-smooth">
+      {/* Mobile Toggle (Visible only on small screens) */}
+      <div className="sm:hidden flex p-4 border-b border-slate-800 bg-slate-900/50">
+        <div className="flex w-full items-center bg-slate-800 rounded-lg p-1 border border-slate-700">
+          <button
+            onClick={() => setActiveMode("chat")}
+            className={`flex-1 py-2 rounded-md text-sm font-medium transition-all ${
+              activeMode === "chat" ? "bg-indigo-600 text-white shadow" : "text-slate-400 hover:text-white"
+            }`}
+          >
+            Chat
+          </button>
+          <button
+            onClick={() => setActiveMode("eligibility")}
+            className={`flex-1 py-2 rounded-md text-sm font-medium transition-all ${
+              activeMode === "eligibility" ? "bg-indigo-600 text-white shadow" : "text-slate-400 hover:text-white"
+            }`}
+          >
+            Eligibility
+          </button>
+        </div>
+      </div>
+
+      {activeMode === "chat" ? (
+        <>
+          {/* Chat Area */}
+          <main className="flex-1 overflow-y-auto px-4 py-8 space-y-6 scroll-smooth">
         <div className="max-w-4xl mx-auto space-y-8">
           {messages.map((msg, index) => (
             <div
@@ -281,6 +328,12 @@ function App() {
           </div>
         </div>
       </footer>
+        </>
+      ) : (
+        <main className="flex-1 overflow-y-auto px-4 py-8 scroll-smooth">
+          <EligibilityChecker />
+        </main>
+      )}
     </div>
   );
 }
