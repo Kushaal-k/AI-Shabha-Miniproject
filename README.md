@@ -1,229 +1,167 @@
-# 📘 AI Sabha — Policy Explainer RAG System
+# 🏛️ AI Sabha — Policy Explainer RAG System
 
-> A production-grade AI system that answers questions about Indian government schemes using Retrieval-Augmented Generation (RAG).
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.100.0+-009688.svg)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-18.0+-61DAFB.svg)](https://reactjs.org/)
+
+**AI Sabha** is a production-grade intelligent assistant designed to democratize access to Indian government schemes. By leveraging **Retrieval-Augmented Generation (RAG)**, it provides accurate, context-aware answers to natural language queries, helping citizens navigate complex policy documents with ease.
 
 ---
 
 ## 🚀 Overview
 
-AI Sabha is an intelligent assistant designed to simplify access to government schemes in India.
+Navigating government policies can be overwhelming due to dense documentation and fragmented information. AI Sabha solves this by providing a unified, conversational interface where users can ask questions like:
 
-Instead of searching through long documents, users can ask natural language questions like:
+* 📝 *"Who is eligible for PM-KISAN?"*
+* 🏥 *"What benefits does PM-JAY provide for surgeries?"*
+* 🎓 *"How can I apply for the Post-Matric Scholarship?"*
 
-* *“Who is eligible for PM-KISAN?”*
-* *“What benefits does PM-JAY provide?”*
-
-The system retrieves relevant information from structured data and generates accurate, contextual answers.
+The system retrieves the most relevant policy sections from a curated vector database and uses a Large Language Model (LLM) to synthesize a clear, actionable response.
 
 ---
 
-## 🧠 Core Idea
+## 🧠 Technical Architecture
 
-This project implements a **Retrieval-Augmented Generation (RAG)** pipeline:
+AI Sabha utilizes a modern RAG pipeline to ensure accuracy and minimize hallucinations.
 
-```text
-User Query → Embedding → Vector Search → Relevant Chunks → LLM → Final Answer
+```mermaid
+graph TD
+    User((User)) -->|Query| Frontend[React Frontend]
+    Frontend -->|POST /query| Backend[FastAPI Backend]
+    Backend -->|Embed Query| Embedder[Sentence Transformers]
+    Embedder -->|Vector Search| FAISS[FAISS Vector DB]
+    FAISS -->|Relevant Chunks| Backend
+    Backend -->|Context + History| LLM[Gemini 1.5 Flash]
+    LLM -->|Synthesized Answer| Backend
+    Backend -->|Response + Sources| Frontend
 ```
 
 ---
 
-## ⚙️ Features
+## ✨ Key Features
 
-* 📂 Structured dataset of government schemes
-* 🔍 Semantic search using embeddings
-* ⚡ Fast retrieval using FAISS
-* 🤖 Context-aware answer generation (RAG)
-* 🧩 Modular backend architecture (scalable)
-* 📊 Metadata-based filtering (scheme + section)
-
----
-
-## 🏗️ Tech Stack
-
-| Layer       | Technology             |
-| ----------- | ---------------------- |
-| Language    | Python                 |
-| Embeddings  | sentence-transformers  |
-| Vector DB   | FAISS                  |
-| Backend     | FastAPI (planned)      |
-| Data Format | JSON                   |
-| AI Model    | LLM (to be integrated) |
+* 🔍 **Semantic Search:** Understands the intent behind queries, not just keywords.
+* 🤖 **Context-Aware Answers:** Uses Gemini 1.5 Flash for high-quality, professional responses.
+* 📚 **Source Attribution:** Always cites which scheme and section the information was pulled from.
+* ⚡ **High Performance:** Powered by FAISS for near-instant retrieval across thousands of document chunks.
+* 🎨 **Premium UI:** A sleek, responsive dashboard built with React and modern CSS techniques.
+* 💬 **Conversation History:** Maintains context across multiple follow-up questions.
 
 ---
 
-## 📁 Project Structure
+## 🛠️ Tech Stack
 
-```bash
+### Backend
+- **Core:** Python 3.10+, FastAPI
+- **Embeddings:** `sentence-transformers` (all-MiniLM-L6-v2)
+- **Vector Store:** FAISS (Facebook AI Similarity Search)
+- **LLM:** Google Gemini 1.5 Flash
+- **Environment:** `python-dotenv`, `uvicorn`
+
+### Frontend
+- **Framework:** React 18 (TypeScript)
+- **Styling:** Vanilla CSS (Custom Design System)
+- **Icons:** Lucide React
+- **Build Tool:** Vite
+
+---
+
+## 📂 Project Structure
+
+```text
 ai-sabha/
-│
-├── data/
-│   ├── raw_schemes.json
-│   ├── chunks.json
-│
-├── embeddings/
-│   
-│
-├── retrieval/
-│   ├── search.py
-│
-├── api/ (planned)
-│   ├── main.py
-│
-├── README.md
+├── frontend/               # React + Vite Frontend
+│   ├── src/
+│   │   ├── components/     # UI Components
+│   │   ├── App.tsx         # Main Application Logic
+│   │   └── index.css       # Global Styles & Design Tokens
+├── src/                    # Backend Source Code
+│   ├── data/               # Raw and Processed Datasets
+│   ├── rag/                # RAG Implementation (Embedder, Retriever)
+│   └── services/           # External API Integrations (Gemini)
+├── main.py                 # FastAPI Entry Point
+├── requirements.txt        # Backend Dependencies
+└── .env                    # Environment Variables (API Keys)
 ```
 
 ---
 
-## 📊 Dataset Format
+## ⚙️ Installation & Setup
 
-Each scheme is broken into **chunks** for efficient retrieval:
+### Prerequisites
+- Python 3.10 or higher
+- Node.js & npm
+- Google Gemini API Key
 
-```json
-{
-  "id": "pmkisan-elig",
-  "metadata": {
-    "scheme_name": "PM-KISAN",
-    "section": "eligibility"
-  },
-  "text": "PM-KISAN eligibility includes landholding farmers..."
-}
-```
-
----
-
-## 🔄 Pipeline Breakdown
-
-### 1. Data Collection
-
-* Government schemes manually curated
-* Clean structured JSON format
-
-### 2. Chunking
-
-* Each section → one chunk
-* Metadata added for filtering
-
-### 3. Embeddings
-
-* Text converted into vectors using sentence-transformers
-
-### 4. Vector Search (FAISS)
-
-* Stores embeddings
-* Performs similarity search
-
-### 5. Retrieval
-
-* Top-k relevant chunks selected based on query
-
-### 6. (Upcoming) LLM Integration
-
-* Context + query → final answer
-
----
-
-## 🧪 Example Flow
-
-```text
-Query:
-"Who is eligible for PM-KISAN?"
-
-↓
-
-Embedding generated
-
-↓
-
-FAISS retrieves:
-- PM-KISAN eligibility chunk
-
-↓
-
-(LLM step)
-Answer generated:
-"All landholding farmers with cultivable land are eligible..."
-```
-
----
-
-## 🛠️ Setup Instructions
-
-### 1. Clone Repository
-
+### 1. Backend Setup
 ```bash
+# Clone the repository
 git clone https://github.com/your-username/ai-sabha.git
 cd ai-sabha
+
+# Create a virtual environment
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Configure environment variables
+# Create a .env file and add:
+# GEMINI_API_KEY=your_api_key_here
 ```
 
-### 2. Install Dependencies
-
+### 2. Frontend Setup
 ```bash
-pip install sentence-transformers faiss-cpu
+cd frontend
+npm install
 ```
 
-### 3. Generate Embeddings
+---
 
+## 🏃 Running the Application
+
+### Start Backend
 ```bash
-python embeddings/generate_embeddings.py
+# From the root directory
+python main.py
 ```
+*The API will be available at `http://localhost:8000`*
 
-### 4. Run Retrieval Test
-
+### Start Frontend
 ```bash
-python retrieval/search.py
+# From the frontend directory
+npm run dev
 ```
+*The UI will be available at `http://localhost:5173`*
 
 ---
 
-## 📈 Current Status
+## 📈 Roadmap
 
-| Component       | Status         |
-| --------------- | -------------- |
-| Data Collection | ✅ Completed    |
-| Chunking        | ✅ Completed    |
-| Embeddings      | 🔄 In Progress |
-| FAISS           | 🔄 In Progress |
-| Retrieval       | 🔄 In Progress |
-| LLM Integration | ⏳ Pending      |
-| API             | ⏳ Pending      |
-| Frontend        | ⏳ Pending      |
+- [x] RAG Pipeline Implementation
+- [x] FastAPI Integration
+- [x] Basic React Frontend
+- [ ] Multi-lingual support (Hindi, Tamil, etc.)
+- [ ] Real-time document ingestion (PDF upload)
+- [ ] Voice interface for accessibility
+- [ ] Deployment to Cloud (AWS/GCP)
 
 ---
 
-## 🎯 Future Improvements
+## ⚖️ Disclaimer
 
-* 🔗 Add LLM for answer generation
-* 🧠 Eligibility checker (rule-based + AI hybrid)
-* 🌐 FastAPI backend with REST endpoints
-* 💬 Chat-based UI
-* 📚 Add more schemes for better coverage
-* 📌 Source citation in answers
+AI Sabha is an AI-powered assistant. While it strives for accuracy by citing official documents, users are encouraged to verify critical information from official government portals.
 
 ---
 
-## 💡 Why This Project Matters
+## 🤝 Contributing
 
-Government schemes are often:
-
-* Hard to discover
-* Difficult to understand
-* Poorly structured
-
-AI Sabha solves this by:
-
-* Making information searchable
-* Providing clear answers
-* Reducing user friction
+Contributions are welcome! Please feel free to submit a Pull Request.
 
 ---
 
-## ⚠️ Disclaimer
+## ⭐️ Support
 
-This project is for educational and informational purposes.
-Users should verify scheme details from official government sources.
-
----
-
-## ⭐ If you like this project
-
-Give it a star. It helps.
+If you find this project useful, please consider giving it a ⭐ on GitHub!
