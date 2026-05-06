@@ -1,1 +1,137 @@
-@import "tailwindcss"
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #FAF7F2;
+  --color-surface-raised: #FFFFFF;
+  --color-surface-sunken: #F0EDE6;
+  --color-ink: #1A1A1A;
+  --color-ink-secondary: #6B6560;
+  --color-ink-tertiary: #A39E96;
+  --color-saffron: #D4722A;
+  --color-saffron-light: #F5E6D8;
+  --color-ashoka-green: #2D6A4F;
+  --color-ashoka-green-light: #D8F3DC;
+  --color-goldenrod: #B8860B;
+  --color-goldenrod-light: #FFF3CD;
+  --color-border-warm: #E8E3DB;
+  --color-border-strong: #D1CBC1;
+
+  --font-serif: "Newsreader", serif;
+  --font-sans: "Source Sans 3", sans-serif;
+  --font-ui: "Inter", sans-serif;
+
+  --radius-document: 4px;
+}
+
+@layer base {
+  html, body {
+    @apply bg-surface text-ink antialiased;
+    font-family: var(--font-ui);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-semibold tracking-tight;
+  }
+
+  /* Document Transcript Styles */
+  .transcript-line {
+    @apply w-full border-t border-border-warm mt-8 mb-2 flex items-center justify-between pt-2;
+  }
+
+  .speaker-label {
+    @apply text-[11px] uppercase tracking-widest font-bold font-ui;
+  }
+
+  .speaker-you {
+    @apply text-ink-tertiary;
+  }
+
+  .speaker-sabha {
+    @apply text-saffron;
+  }
+
+  .timestamp {
+    @apply text-[10px] text-ink-tertiary font-ui font-medium;
+  }
+
+  /* Ledger/Register Styles */
+  .ledger-container {
+    @apply bg-surface-raised border border-border-warm rounded-document overflow-hidden;
+  }
+
+  .ledger-row {
+    @apply border-l-[3px] border-l-transparent px-4 py-4 transition-colors;
+  }
+
+  .ledger-row-eligible {
+    @apply border-l-ashoka-green bg-ashoka-green-light/10;
+  }
+
+  .ledger-row-potential {
+    @apply border-l-goldenrod bg-goldenrod-light/10;
+  }
+
+  .ledger-row-ineligible {
+    @apply border-l-border-strong bg-surface-sunken/30;
+  }
+
+  .ledger-divider {
+    @apply border-t border-dashed border-border-warm mx-4;
+  }
+
+  /* Typography Utilities */
+  .serif-display {
+    @apply font-serif italic text-ink-secondary;
+  }
+
+  .logo-text {
+    @apply font-serif font-bold uppercase tracking-[0.2em] text-ink;
+  }
+
+  /* Animation */
+  .page-reveal {
+    animation: reveal 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Custom Prose for Newsreader */
+  .prose-sabha {
+    @apply text-ink leading-relaxed font-ui text-[16px];
+  }
+  .prose-sabha h1, .prose-sabha h2, .prose-sabha h3 {
+    @apply font-serif font-bold text-ink mt-6 mb-3;
+  }
+  .prose-sabha h1 { @apply text-2xl; }
+  .prose-sabha h2 { @apply text-xl; }
+  .prose-sabha h3 { @apply text-lg; }
+  .prose-sabha p { @apply mb-4 last:mb-0; }
+  .prose-sabha ul, .prose-sabha ol { @apply pl-5 mb-4 space-y-2; }
+  .prose-sabha ul { @apply list-disc; }
+  .prose-sabha ol { @apply list-decimal; }
+  .prose-sabha li::marker { @apply text-saffron font-bold; }
+  .prose-sabha strong { @apply font-bold text-ink; }
+  .prose-sabha em { @apply italic text-ink-secondary; }
+  .prose-sabha a { @apply text-saffron underline decoration-saffron/30 underline-offset-4 hover:decoration-saffron transition-all; }
+  .prose-sabha blockquote { @apply border-l-2 border-saffron pl-4 italic text-ink-secondary my-6; }
+  .prose-sabha code { @apply bg-surface-sunken px-1.5 py-0.5 rounded-sm text-[13px] font-mono text-saffron; }
+}
+
+/* Hide scrollbar but allow scrolling */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}

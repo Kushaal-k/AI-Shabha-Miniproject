@@ -28,6 +28,37 @@ def extract_sources(results):
 
     return sources
 
+def rewrite_query(question, history=None):
+    if not history or len(history) == 0:
+        return question
+
+    history_str = ""
+    for msg in history:
+        prefix = "User" if msg.role == "user" else "Assistant"
+        history_str += f"{prefix}: {msg.text}\n"
+
+    prompt = f"""
+    Based on the Conversation History below, rewrite the Current Question to be a standalone search query.
+    If the question contains pronouns (like 'it', 'them', 'that scheme'), replace them with the actual scheme name mentioned in the history.
+    If the question is already clear, return it as is.
+    Do not answer the question. Just return the rewritten query.
+
+    Conversation History:
+    {history_str}
+
+    Current Question:
+    {question}
+
+    Standalone Query:
+    """
+
+    response = client.models.generate_content(
+        model="gemini-3-flash-preview",
+        contents=prompt
+    )
+
+    return response.text.strip()
+
 def ask_llm(context, question, history=None):
     history_str = ""
     if history:
@@ -70,15 +101,31 @@ def build_context(results):
         context += f"{r['metadata']['scheme_name']} ({r['metadata']['section']}): {r['text']}\n\n"
     return context
 
-def evaluate_eligibility(profile_data: dict, schemes_data: list):
-    schemes_json = json.dumps([{"scheme_name": s["scheme_name"], "eligibility": s["eligibility"]} for s in schemes_data], indent=2)
+def generate_profile_query(profile_data: dict) -> str:
+    """Converts user profile into a search query for RAG."""
+    query = f"Schemes for a {profile_data.get('age')}-year-old {profile_data.get('gender')}, "
+    query += f"category {profile_data.get('category')}, occupation {profile_data.get('occupation')}. "
+    query += f"Annual income is around {profile_data.get('income')}. "
+    if profile_data.get('additional_info'):
+        query += profile_data.get('additional_info')
+    return query
+
+def evaluate_eligibility(profile_data: dict, candidate_schemes: list):
+    """
+    Evaluates only the candidate schemes provided.
+    candidate_schemes should be a list of dicts with 'scheme_name' and 'eligibility'.
+    """
+    if not candidate_schemes:
+        return []
+
+    schemes_json = json.dumps(candidate_schemes, indent=2)
     profile_json = json.dumps(profile_data, indent=2)
     
     prompt = f"""
 You are an expert government policy evaluator.
 Evaluate the following User Profile against the provided Government Schemes eligibility criteria.
 
-For EVERY scheme, determine the eligibility status.
+For EVERY scheme in the list, determine the eligibility status.
 Return ONLY a valid JSON array where each object has exactly these keys:
 - "scheme_name": The exact name of the scheme.
 - "status": One of "eligible", "potential", or "ineligible".
@@ -87,7 +134,7 @@ Return ONLY a valid JSON array where each object has exactly these keys:
 User Profile:
 {profile_json}
 
-Schemes Criteria:
+Schemes Criteria (Candidate List):
 {schemes_json}
 """
     response = client.models.generate_content(

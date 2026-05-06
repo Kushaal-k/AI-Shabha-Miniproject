@@ -57,7 +57,6 @@ function App() {
     setErrorMsg(null);
 
     try {
-      // Create history payload from actual conversation logic
       const historyPayload = messages.map(msg => ({
         role: msg.role,
         text: msg.text
@@ -96,241 +95,203 @@ function App() {
     }
   };
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>): void => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      sendMessage();
-    }
-  };
-
   return (
-    <div 
-      className="h-screen flex flex-col bg-slate-900 text-slate-100 selection:bg-indigo-500/30"
-      style={{ fontFamily: "'Inter', sans-serif" }}
-    >
-      {/* Premium Header - Glassmorphism */}
-      <header className="sticky top-0 z-10 bg-slate-900/60 backdrop-blur-xl border-b border-slate-800/80 px-6 py-4 flex items-center justify-between shadow-sm">
+    <div className="h-screen flex flex-col bg-surface selection:bg-saffron/10">
+      {/* Paper Legislature Header */}
+      <header className="sticky top-0 z-10 bg-surface/80 backdrop-blur-md px-6 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
-          </div>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-saffron">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5"/>
+            <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.5"/>
+            {[...Array(24)].map((_, i) => (
+              <line 
+                key={i}
+                x1="12" y1="12" 
+                x2={12 + 10 * Math.cos((i * 15 * Math.PI) / 180)} 
+                y2={12 + 10 * Math.sin((i * 15 * Math.PI) / 180)} 
+                stroke="currentColor" strokeWidth="0.5"
+              />
+            ))}
+          </svg>
           <div>
-            <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-200 to-white" style={{ fontFamily: "'Outfit', sans-serif" }}>
-              AI Sabha
-            </h1>
-            <p className="text-xs text-slate-400 font-medium tracking-wide">Policy Explainer Engine</p>
+            <h1 className="logo-text text-lg leading-none">AI Sabha</h1>
+            <p className="text-[10px] text-ink-secondary font-ui uppercase tracking-wider mt-0.5">National Policy Archive</p>
           </div>
         </div>
         
-        {/* Toggle Switch */}
-        <div className="hidden sm:flex items-center bg-slate-800 rounded-lg p-1 border border-slate-700">
+        {/* Navigation Toggle */}
+        <nav className="flex items-center gap-6 font-ui text-[13px] uppercase tracking-widest font-bold">
           <button
             onClick={() => setActiveMode("chat")}
-            className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${
-              activeMode === "chat" ? "bg-indigo-600 text-white shadow" : "text-slate-400 hover:text-white"
-            }`}
-          >
-            Chat Assistant
-          </button>
-          <button
-            onClick={() => setActiveMode("eligibility")}
-            className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${
-              activeMode === "eligibility" ? "bg-indigo-600 text-white shadow" : "text-slate-400 hover:text-white"
-            }`}
-          >
-            Check Eligibility
-          </button>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-          </span>
-          <span className="hidden md:inline text-xs font-medium text-slate-400">System Online</span>
-        </div>
-      </header>
-
-      {/* Mobile Toggle (Visible only on small screens) */}
-      <div className="sm:hidden flex p-4 border-b border-slate-800 bg-slate-900/50">
-        <div className="flex w-full items-center bg-slate-800 rounded-lg p-1 border border-slate-700">
-          <button
-            onClick={() => setActiveMode("chat")}
-            className={`flex-1 py-2 rounded-md text-sm font-medium transition-all ${
-              activeMode === "chat" ? "bg-indigo-600 text-white shadow" : "text-slate-400 hover:text-white"
+            className={`transition-all pb-1 border-b-2 ${
+              activeMode === "chat" ? "border-saffron text-ink" : "border-transparent text-ink-tertiary hover:text-ink-secondary"
             }`}
           >
             Chat
           </button>
+          <span className="text-border-strong font-light">|</span>
           <button
             onClick={() => setActiveMode("eligibility")}
-            className={`flex-1 py-2 rounded-md text-sm font-medium transition-all ${
-              activeMode === "eligibility" ? "bg-indigo-600 text-white shadow" : "text-slate-400 hover:text-white"
+            className={`transition-all pb-1 border-b-2 ${
+              activeMode === "eligibility" ? "border-saffron text-ink" : "border-transparent text-ink-tertiary hover:text-ink-secondary"
             }`}
           >
             Eligibility
           </button>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <div className="w-2 h-2 rounded-full bg-ashoka-green"></div>
+          <span className="hidden md:inline text-[10px] uppercase tracking-tighter font-bold text-ink-tertiary">Verified Access</span>
         </div>
-      </div>
+      </header>
 
       {activeMode === "chat" ? (
         <>
-          {/* Chat Area */}
-          <main className="flex-1 overflow-y-auto px-4 py-8 space-y-6 scroll-smooth">
-        <div className="max-w-4xl mx-auto space-y-8">
-          {messages.map((msg, index) => (
-            <div
-              key={index}
-              className={`flex w-full ${msg.role === "user" ? "justify-end" : "justify-start"} animate-in fade-in slide-in-from-bottom-2 duration-300`}
-            >
-              {msg.role === "bot" && (
-                <div className="flex-shrink-0 mr-4 mt-1">
-                  <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+          {/* Main Content Area */}
+          <main className="flex-1 overflow-y-auto px-4 pb-32 pt-4 hide-scrollbar page-reveal">
+            <div className="max-w-[680px] mx-auto">
+              {messages.length === 1 && messages[0].role === "bot" && (
+                <div className="py-20 text-center space-y-6">
+                  <div className="w-12 h-12 border border-saffron rounded-full flex items-center justify-center mx-auto text-saffron">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" strokeWidth="1.5"/>
+                      <path d="M12 17V12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                      <path d="M12 8H12.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
                     </svg>
+                  </div>
+                  <h2 className="text-2xl text-ink font-serif italic">Welcome to the Digital Sabha</h2>
+                  <p className="text-ink-secondary font-ui text-sm max-w-sm mx-auto leading-relaxed">
+                    Consulting India's vast policy landscape. Ask about eligibility, benefits, and application procedures.
+                  </p>
+                  
+                  <div className="pt-8 grid gap-3">
+                    {[
+                      "Who is eligible for PM-KISAN?",
+                      "Benefits of PM-JAY (Ayushman Bharat)?",
+                      "How to apply for Atal Pension Yojana?"
+                    ].map((suggestion, i) => (
+                      <button 
+                        key={i}
+                        onClick={() => { setInput(suggestion); }}
+                        className="text-left px-4 py-3 bg-surface-raised border border-border-warm rounded-document text-sm text-ink-secondary hover:border-saffron hover:bg-saffron-light/20 transition-all flex justify-between items-center group"
+                      >
+                        {suggestion}
+                        <span className="text-ink-tertiary group-hover:text-saffron transition-colors">→</span>
+                      </button>
+                    ))}
                   </div>
                 </div>
               )}
 
-              <div
-                className={`max-w-[85%] sm:max-w-[75%] px-5 py-4 rounded-2xl ${
-                  msg.role === "user"
-                    ? "bg-gradient-to-br from-indigo-600 to-indigo-700 text-white rounded-br-none shadow-lg shadow-indigo-900/20"
-                    : "bg-slate-800/80 border border-slate-700/50 text-slate-200 rounded-bl-none shadow-sm backdrop-blur-sm"
-                }`}
-              >
-                {/* User Text */}
-                {msg.role === "user" && <p className="leading-relaxed whitespace-pre-wrap">{msg.text}</p>}
-
-                {/* Bot Response */}
-                {msg.role === "bot" && (
-                  <div className="flex flex-col space-y-3">
-                    <div className="prose prose-invert prose-indigo prose-sm sm:prose-base leading-relaxed text-slate-300">
-                      <ReactMarkdown
-                        components={{
-                          h1: ({node, ...props}) => <h1 className="text-xl font-bold mt-4 mb-2 text-white" {...props} />,
-                          h2: ({node, ...props}) => <h2 className="text-lg font-semibold mt-4 mb-2 text-white" {...props} />,
-                          h3: ({node, ...props}) => <h3 className="text-base font-medium mt-3 mb-1 text-slate-100" {...props} />,
-                          p: ({node, ...props}) => <p className="mb-3 last:mb-0" {...props} />,
-                          ul: ({node, ...props}) => <ul className="list-disc list-outside ml-5 mb-3 space-y-1 text-slate-300" {...props} />,
-                          li: ({node, ...props}) => <li className="marker:text-indigo-400" {...props} />,
-                          strong: ({node, ...props}) => <strong className="font-semibold text-white drop-shadow-sm" {...props} />,
-                          a: ({node, ...props}) => <a className="text-indigo-400 hover:text-indigo-300 transition-colors underline decoration-indigo-400/30 underline-offset-2" {...props} />,
-                        }}
-                      >
-                        {msg.text}
-                      </ReactMarkdown>
-                    </div>
+              {messages.map((msg, index) => (
+                <div key={index} className="animate-in fade-in slide-in-from-bottom-2 duration-500">
+                  <div className="transcript-line">
+                    <span className={`speaker-label ${msg.role === "user" ? "speaker-you" : "speaker-sabha"}`}>
+                      {msg.role === "user" ? "YOU" : "AI SABHA"}
+                    </span>
+                    <span className="timestamp">{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                   </div>
-                )}
 
-                {/* Metadata & Sources for Bot */}
-                {msg.role === "bot" && (msg.sources?.length || msg.confidence) && (
-                  <div className="mt-4 pt-3 border-t border-slate-700/50 space-y-2">
-                    {msg.confidence && (
-                      <div className="flex items-center gap-1.5 text-xs text-slate-400">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
-                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                        </svg>
-                        <span>Confidence: <strong className="text-slate-300">{msg.confidence}</strong></span>
-                      </div>
+                  <div className={`py-2 ${msg.role === "bot" ? "prose-sabha" : "text-ink font-ui leading-relaxed"}`}>
+                    {msg.role === "user" ? (
+                      <p className="whitespace-pre-wrap">{msg.text}</p>
+                    ) : (
+                      <ReactMarkdown>{msg.text}</ReactMarkdown>
                     )}
-                    {msg.sources && msg.sources.length > 0 && (
-                      <div className="flex flex-wrap gap-2 text-xs">
-                        <span className="text-slate-400 font-medium py-1">Sources:</span>
-                        {msg.sources.map((s, i) => (
-                          <span key={i} className="px-2 py-1 bg-slate-900 border border-slate-700 rounded-md text-emerald-400 font-medium inline-flex items-center gap-1">
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                            </svg>
-                            {s.scheme} <span className="opacity-60 font-normal">| {s.section}</span>
-                          </span>
+                  </div>
+
+                  {msg.role === "bot" && (msg.sources?.length || msg.confidence) && (
+                    <div className="mt-8 mb-4">
+                      <div className="flex items-center gap-2 mb-4">
+                        <div className="flex-1 h-[1px] bg-border-warm"></div>
+                        <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-ink-tertiary">Sources</span>
+                        <div className="flex-1 h-[1px] bg-border-warm"></div>
+                      </div>
+                      
+                      <div className="grid gap-2">
+                        {msg.sources?.map((s, i) => (
+                          <div key={i} className="flex items-center justify-between text-[13px] group">
+                            <span className="text-ashoka-green font-medium font-ui">
+                              {s.scheme} <span className="text-ink-tertiary font-normal mx-1">·</span> {s.section}
+                            </span>
+                            {msg.confidence && i === 0 && (
+                              <span className="flex items-center gap-1.5 text-[11px] font-bold text-ink-secondary uppercase tracking-tighter">
+                                <span className={`w-1.5 h-1.5 rounded-full ${Number(msg.confidence) > 0.8 || msg.confidence === 'High' ? 'bg-ashoka-green' : 'bg-goldenrod'}`}></span>
+                                {msg.confidence} Confidence
+                              </span>
+                            )}
+                          </div>
                         ))}
                       </div>
-                    )}
+                    </div>
+                  )}
+                </div>
+              ))}
+
+              {loading && (
+                <div className="animate-in fade-in duration-300">
+                  <div className="transcript-line">
+                    <span className="speaker-label speaker-sabha">AI SABHA</span>
                   </div>
-                )}
-              </div>
-            </div>
-          ))}
+                  <p className="text-ink-tertiary italic font-serif text-[15px] animate-pulse">
+                    Consulting policy documents ···
+                  </p>
+                </div>
+              )}
 
-          {loading && (
-            <div className="flex w-full justify-start items-end animate-in fade-in duration-300">
-              <div className="flex-shrink-0 mr-4 mt-1">
-                 <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-indigo-400 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                    </svg>
-                 </div>
-              </div>
-              <div className="bg-slate-800/80 border border-slate-700/50 px-5 py-4 rounded-2xl rounded-bl-none flex items-center gap-2">
-                <span className="flex gap-1">
-                  <span className="w-2 h-2 bg-indigo-500 rounded-full animate-bounce [animation-delay:-0.3s]"></span>
-                  <span className="w-2 h-2 bg-indigo-500 rounded-full animate-bounce [animation-delay:-0.15s]"></span>
-                  <span className="w-2 h-2 bg-indigo-500 rounded-full animate-bounce"></span>
-                </span>
-                <span className="text-sm font-medium text-slate-400 tracking-wide ml-2">Analyzing policies...</span>
-              </div>
+              {errorMsg && (
+                <div className="mt-8 p-4 border border-dashed border-red-200 bg-red-50/30 text-sm text-red-700 font-ui text-center italic">
+                  {errorMsg}
+                </div>
+              )}
+              
+              <div ref={bottomRef} className="h-10" />
             </div>
-          )}
-          
-          {errorMsg && (
-            <div className="flex w-full justify-center p-2 text-sm text-red-400 bg-red-400/10 rounded-lg border border-red-500/20">
-              {errorMsg}
+          </main>
+
+          {/* Persistent Input Dock */}
+          <footer className="fixed bottom-0 left-0 right-0 bg-surface border-t border-border-warm p-4 z-20">
+            <div className="max-w-[680px] mx-auto relative">
+              <div className="relative flex items-center bg-surface-raised border border-border-warm rounded-document focus-within:border-saffron focus-within:ring-2 focus-within:ring-saffron/10 transition-all">
+                <textarea
+                  className="w-full bg-transparent text-ink placeholder:text-ink-tertiary px-4 py-3 pr-12 focus:outline-none resize-none font-ui"
+                  rows={1}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                      e.preventDefault();
+                      sendMessage();
+                    }
+                  }}
+                  placeholder="Inquire about scheme eligibility or details..."
+                  style={{ minHeight: '48px', maxHeight: '120px' }}
+                  disabled={loading}
+                />
+                
+                <button
+                  onClick={sendMessage}
+                  disabled={!input.trim() || loading}
+                  className={`absolute right-2 p-2 rounded-document transition-all ${
+                    !input.trim() || loading
+                      ? "text-ink-tertiary opacity-30"
+                      : "text-saffron hover:bg-saffron-light/30 active:scale-95"
+                  }`}
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+              <p className="text-center text-[10px] text-ink-tertiary uppercase tracking-widest font-bold mt-3">
+                Verify with official government portals
+              </p>
             </div>
-          )}
-
-          <div ref={bottomRef} className="h-2" />
-        </div>
-      </main>
-
-      {/* Input Area */}
-      <footer className="bg-slate-900 border-t border-slate-800 p-4 pb-6 sm:pb-4 sm:px-6">
-        <div className="max-w-4xl mx-auto relative">
-          <div className="relative flex items-end">
-            <textarea
-              className="w-full bg-slate-800 text-slate-100 placeholder:text-slate-500 border border-slate-700 rounded-2xl px-5 py-4 pr-16 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all resize-none shadow-inner"
-              rows={Math.min(4, input.split("\n").length || 1)}
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                  e.preventDefault();
-                  sendMessage();
-                }
-              }}
-              placeholder="Ask about schemes, eligibility, or application process..."
-              style={{ minHeight: '56px', maxHeight: '160px' }}
-              disabled={loading}
-            />
-            
-            <button
-              onClick={sendMessage}
-              disabled={!input.trim() || loading}
-              className={`absolute right-2 bottom-2 p-2.5 rounded-xl flex items-center justify-center transition-all duration-200 ${
-                !input.trim() || loading
-                  ? "bg-slate-700 text-slate-500 cursor-not-allowed"
-                  : "bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/30 hover:scale-105 active:scale-95"
-              }`}
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-0.5" viewBox="0 0 20 20" fill="currentColor">
-                <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
-              </svg>
-            </button>
-          </div>
-          <div className="text-center mt-2.5">
-            <span className="text-[10px] text-slate-500 font-medium tracking-wide">
-              AI Sabha can make mistakes. Verify important information with official government portals.
-            </span>
-          </div>
-        </div>
-      </footer>
+          </footer>
         </>
       ) : (
-        <main className="flex-1 overflow-y-auto px-4 py-8 scroll-smooth">
+        <main className="flex-1 overflow-y-auto px-4 py-8 scroll-smooth hide-scrollbar page-reveal">
           <EligibilityChecker />
         </main>
       )}
