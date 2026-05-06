@@ -79,6 +79,7 @@ interface UserProfile {
   income: number | string;
   category: string;
   occupation: string;
+  state: string;
   additional_info?: string;
 }
 
@@ -107,6 +108,7 @@ export default function EligibilityChecker() {
     income: "",
     category: "General",
     occupation: "",
+    state: "Delhi",
     additional_info: "",
   });
 
@@ -246,6 +248,24 @@ export default function EligibilityChecker() {
               />
             </div>
             
+            <div className="space-y-1 sm:col-span-2">
+              <label className={labelClass}>Residency State</label>
+              <CustomSelect
+                value={profile.state}
+                onChange={(val) => setProfile({ ...profile, state: val })}
+                options={[
+                  "Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", 
+                  "Chandigarh", "Chhattisgarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Goa", 
+                  "Gujarat", "Haryana", "Himachal Pradesh", "Jammu and Kashmir", "Jharkhand", "Karnataka", 
+                  "Kerala", "Ladakh", "Lakshadweep", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", 
+                  "Mizoram", "Nagaland", "Odisha", "Puducherry", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", 
+                  "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal"
+                ]}
+                className={inputClass}
+                placeholder="Select State"
+              />
+            </div>
+
             <div className="space-y-1 sm:col-span-2">
               <label className={labelClass}>Additional Designations (Optional)</label>
               <input

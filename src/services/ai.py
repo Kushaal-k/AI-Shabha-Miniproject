@@ -103,7 +103,7 @@ def build_context(results):
 
 def generate_profile_query(profile_data: dict) -> str:
     """Converts user profile into a search query for RAG."""
-    query = f"Schemes for a {profile_data.get('age')}-year-old {profile_data.get('gender')}, "
+    query = f"Schemes for a {profile_data.get('age')}-year-old {profile_data.get('gender')} in {profile_data.get('state')}, "
     query += f"category {profile_data.get('category')}, occupation {profile_data.get('occupation')}. "
     query += f"Annual income is around {profile_data.get('income')}. "
     if profile_data.get('additional_info'):

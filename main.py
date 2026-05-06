@@ -35,6 +35,7 @@ class UserProfile(BaseModel):
     income: float
     category: str
     occupation: str
+    state: str
     additional_info: Optional[str] = None
     top_k: Optional[int] = 15
     offset: Optional[int] = 0
